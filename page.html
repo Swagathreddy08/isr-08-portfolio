@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090a0e">
+<meta name="description" content="Explore the projects and experience of Inna Swagath Reddy, a frontend developer in Hyderabad, with an interactive 3D racing car.">
+<title>Inna Swagath Reddy — Frontend Developer</title>
+<script>try{if(localStorage.getItem('isr-racing')==='light')document.documentElement.dataset.theme='light'}catch{}</script>
+<style>
+/*fonts*/
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#090a0d;--fg:#f6f6f7;--secondary:#b7bac3;--line:#ffffff25;--tint:#ffffff0b;--red:#ff303b;--panel:#101115;--edge:clamp(22px,6vw,108px);--display:'Speed',Impact,sans-serif;--tiny:600 12px/1.25 'Barlow',sans-serif}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f6f7;--panel:#fff;--fg:#111217;--secondary:#51515b;--line:#11121b30;--tint:#11121b09;--red:#cf1425}
+body,h1,h2,h3,p,ul{margin:0}
+body{background:var(--bg);color:var(--fg);font:500 17px/1.55 Barlow,sans-serif}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+button,a{color:inherit;text-decoration:none;font:inherit;-webkit-tap-highlight-color:transparent}
+button{padding:0;border:0;background:none;cursor:pointer}
+svg{flex-shrink:0;width:1.2em;height:1.2em;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
+button:focus-visible,a:focus-visible,canvas:focus-visible,summary:focus-visible{outline:3px solid #4faaff;outline-offset:4px}
+.wrap{width:min(100% - var(--edge)*2,1430px);margin:auto}
+.flex,nav,.contacts,.actions,.brand,.views,.kicker,.location,.skill,.links{display:flex;align-items:center}
+.flex{justify-content:space-between}
+header{border-bottom:1px solid var(--line);background:var(--bg)}
+header .wrap{height:82px}
+.brand{gap:9px;font:400 39px/.9 Logo,sans-serif;letter-spacing:-.055em;transform:skew(-5deg)}
+.stripes{display:inline-block;width:34px;height:23px;transform:skew(-27deg);background:linear-gradient(90deg,var(--red) 0 15%, transparent 15% 25%,var(--red) 25% 50%,transparent 50% 60%,var(--red) 60%)}
+nav{gap:clamp(26px,4vw,64px);height:100%}
+nav a,.links,.kicker,.views,.hint,.label,.small,.type,.tag,.credit{font:var(--tiny);text-transform:uppercase;letter-spacing:.14em}
+nav a{height:100%;display:grid;place-items:center;position:relative;color:var(--secondary);font-size:13px}
+nav a.active,nav a:hover,.links a:hover{color:var(--fg)}
+nav a.active:after{content:"";height:3px;position:absolute;inset:auto 0 -1px;background:var(--red);transform:skew(-32deg)}
+.links{gap:24px}
+.links a{display:flex;align-items:center;gap:9px;font-size:15px;text-transform:none;letter-spacing:.025em}
+.links a svg{width:17px;height:17px}
+#theme{border:1px solid var(--line);border-radius:50%;width:42px;height:42px;display:grid;place-items:center;font-size:17px}
+#theme:hover,.views button:hover{background:var(--tint);border-color:var(--secondary)}
+[data-theme=dark] .moon,[data-theme=light] .sun{display:none}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 80% 46%,#5e101d85,transparent 47%),linear-gradient(165deg,#090a0d 21%,#17161b 63%,#090a0d 86%)}
+[data-theme=light] .hero{background:radial-gradient(ellipse at 87% 46%,#ffbdbf,transparent 43%),linear-gradient(165deg,#fafafa 27%,#d6d6de 66%,#f6f6f7 90%)}
+.hero .wrap{position:relative;min-height:clamp(565px,46vw,760px);display:flex;align-items:center;padding-block:clamp(42px,4vw,76px)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 150 150' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.81' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.45' d='M0 0h150v150H0z'/%3E%3C/svg%3E");background-size:160px;opacity:.14;pointer-events:none}
+.asphalt{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1;mask-image:linear-gradient(90deg,transparent 16%,black 75%)}
+.asphalt:before{position:absolute;content:"";inset:54% -20% -45%;transform:perspective(270px) rotateX(58deg) rotateZ(-11deg);background:repeating-linear-gradient(0deg,#ffffff09 0 1px,transparent 1px 36px),repeating-linear-gradient(90deg,#ffffff07 0 1px,transparent 1px 92px);mask-image:linear-gradient(transparent,#000,transparent)}
+.trails{position:absolute;inset:36% -10% auto 4%;height:17%;transform:skewY(-9deg);background:linear-gradient(transparent,#f0101f20 45%,#fa122e4d 52%,#f0122815 60%,transparent);filter:drop-shadow(0 0 10px #ff1522)}
+.trails i{position:absolute;right:0;width:96%;height:1px;background:linear-gradient(90deg,transparent,#850418 39%,#ff1831 72%,#ffe2dd);top:var(--y)}
+.trails i:nth-child(3){height:4px;box-shadow:0 0 12px #fe0019}
+.trails:after{content:"";position:absolute;top:48%;width:35%;height:2px;background:linear-gradient(90deg,transparent,#fff);animation:pass 6s ease-out 1}
+@keyframes pass{from{transform:translateX(280%)}25%,to{transform:translateX(-110%)}}
+.number{position:absolute;right:4%;top:1%;font:italic 800 clamp(320px,29vw,495px)/.81 var(--display);letter-spacing:-.06em;transform:scaleX(1.26);transform-origin:right;color:transparent;-webkit-text-stroke:1.5px var(--fg);opacity:.135;pointer-events:none;z-index:-1}
+.intro{position:relative;pointer-events:none;z-index:2}
+.intro a,.intro button,.intro input{pointer-events:auto}
+.kicker{gap:14px;letter-spacing:.2em;font-size:14px;margin-bottom:24px}
+.kicker .stripes,.skills .stripes{width:24px;height:14px;margin-left:3px}
+h1,h2,.index{font:italic 800 clamp(94px,8.65vw,144px)/.84 var(--display);letter-spacing:-.025em;text-transform:uppercase}
+h1{padding-bottom:.08em;transform:scaleX(1.09);transform-origin:left}
+h1 span{display:block;animation:slide .64s cubic-bezier(.25,.74,.21,1) backwards}
+h1 span:nth-child(2){animation-delay:.08s}
+h1 span:last-child{color:var(--red);animation-delay:.16s}
+@keyframes slide{from{opacity:0;transform:translate(-36px,6px) skew(-8deg)}}
+.location{color:var(--secondary);gap:8px;font-size:17px;margin-top:23px}
+.location svg{width:18px}
+.actions{gap:18px;margin-top:30px}
+.actions a,.actions button{display:inline-flex;align-items:center;gap:12px;font:700 15px/1 Barlow,sans-serif;height:50px}
+.actions a{background:#da1224;color:white;padding:0 26px;clip-path:polygon(0 0,100% 0,100% 76%,92% 100%,0 100%);transition:background .2s}
+.actions a:hover{background:#bd0d1c}
+.actions a:focus-visible{outline-offset:-5px;outline-color:white}
+.actions a svg{transition:transform .2s}
+.actions a:hover svg{transform:translate(3px,-3px)}
+.actions button{padding:0 10px;gap:9px}
+.actions button:hover,.credit a:hover{color:var(--red)}
+#notice{position:absolute;top:100%;padding-top:6px;font-size:14px;color:var(--secondary)}
+#notice input{width:230px;background:var(--panel);color:var(--fg);padding:6px;border:1px solid var(--line);font:inherit}
+.viewer{position:absolute;width:72%;left:32.8%;top:47%;transform:translateY(-50%);aspect-ratio:5/3}
+.viewer canvas,.viewer img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.viewer canvas,.viewer img{mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent)}
+.viewer canvas:focus-visible{mask-image:none}
+.viewer canvas{touch-action:pan-y;cursor:grab;visibility:hidden}
+.viewer canvas:active{cursor:grabbing}
+.viewer.ready canvas{visibility:visible}
+.viewer.ready img{visibility:hidden}
+.viewer:not(.ready)+.controls .hint{visibility:hidden}
+.controls,.hint{display:flex;align-items:center}
+.controls{position:absolute;right:0;bottom:6.6%;gap:clamp(20px,3vw,50px)}
+.tour{display:inline-flex;align-items:center;gap:6px;min-height:40px;font-size:14px;font-weight:700;padding:0 8px}
+.tour svg{width:23px;height:23px}
+.tour:hover,.tour[aria-pressed=true]{color:var(--red)}
+.viewer:not(.ready)+.controls .tour{display:none}
+.tools{display:flex;align-items:center;gap:20px}
+@media(prefers-reduced-motion:reduce){.tour{display:none}}
+.hint{gap:10px;color:var(--secondary);font-size:11px}
+.hint svg{width:25px;height:25px}
+.views{border:1px solid var(--line);background:var(--tint);padding:3px;transform:skew(-12deg)}
+.views button{height:38px;min-width:74px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--secondary);transition:background .2s}
+.views button span{display:block;transform:skew(12deg)}
+.views button[aria-pressed=true]{background:#d41224;color:#fff}
+.skills{background:var(--panel);border-block:1px solid var(--line)}
+.skills .wrap{display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr;align-items:center;min-height:clamp(108px,8.9vw,150px)}
+.skills .kicker{margin:0;color:var(--secondary);font-size:13px}
+.skill{justify-content:center;gap:16px;font-size:clamp(21px,1.9vw,32px);letter-spacing:-.035em;position:relative}
+.skill:before{content:"";position:absolute;left:0;width:1px;height:44px;background:var(--line);transform:skew(-18deg)}
+.skill svg{width:1.46em;height:1.55em;stroke:none}
+.skill svg,.skill b{transition:transform .28s}
+.skill:hover svg{transform:perspective(120px) rotateY(23deg) scale(1.12)}
+.section{padding:clamp(64px,7vw,110px) 0 0}
+h2{font-size:clamp(44px,5.2vw,78px);margin-bottom:40px;line-height:1}
+h2 em{color:var(--red)}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:10% 1fr auto 60px;align-items:center;min-height:108px;gap:10px;transition:background .2s}
+summary::-webkit-details-marker{display:none}
+.index{font-size:34px;color:var(--red);padding-left:4px}
+.title,h3{font-size:clamp(22px,2.35vw,36px);font-weight:700;line-height:1.09;letter-spacing:-.028em}
+.type,.label,.credit,.section p{color:var(--secondary)}
+.type{font-size:14px;text-transform:none;letter-spacing:.035em}
+summary svg{justify-self:end;margin-right:5px;font-size:22px;transition:transform .25s}
+details[open] summary svg{transform:rotate(45deg);color:var(--red)}
+summary:hover{background:var(--tint)}
+details p{margin-left:calc(10% + 10px);padding:0 16px 32px 0;max-width:690px;font-size:18px;animation:slide .32s both}
+.timeline{display:grid;grid-template-columns:1fr 1fr;gap:6%}
+article{border-top:2px solid var(--red);padding:26px 0 0}
+h3{margin:18px 0 10px;font-size:clamp(24px,2vw,33px)}
+article p{margin-top:12px;max-width:540px}
+.skillset{margin-top:clamp(36px,4vw,64px)}
+.skillset h3{font:italic 800 clamp(32px,3vw,46px)/1 var(--display);text-transform:uppercase;display:flex;align-items:center;gap:15px;margin:0 0 24px}
+.skillset .stripes{width:25px;height:18px;margin-left:4px}
+.skillset dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:6%;margin:0}
+.skillset dl>div{border-top:1px solid var(--line);padding:19px 0 23px}
+.skillset dt{color:var(--secondary);font:var(--tiny);letter-spacing:.14em;text-transform:uppercase}
+.skillset dd{margin:9px 0 0;font-size:clamp(17px,1.45vw,21px);font-weight:600;line-height:1.45;text-wrap:pretty}
+.credit{margin-top:90px;padding-block:32px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap}
+.credit a{display:flex;align-items:center;gap:10px;color:var(--fg)}
+.credit .email{font-size:17px;letter-spacing:0;text-transform:none}
+@media(max-width:1100px){
+  .hero .wrap{min-height:545px}
+  h1{font-size:8.8vw}
+  .viewer{left:34%;width:70%}
+  .kicker{font-size:12px}
+  .views button{min-width:62px}
+  .controls{gap:16px;bottom:7%}.tools{gap:8px}
+  .hint{letter-spacing:.06em;font-size:10px;gap:6px}
+  .actions{gap:8px}
+  .actions a{padding:0 17px}
+  .skills .kicker{letter-spacing:.1em}
+}
+@media(max-width:890px){
+  header .wrap{height:68px}
+  .brand{font-size:33px}
+  .brand .stripes{width:28px;height:20px}
+  .links{gap:16px}
+  nav a{letter-spacing:.08em;font-size:12px}
+  .hero .wrap{padding-block:42px 30px;display:block}
+  .intro{width:max-content;max-width:100%}
+  h1{font-size:clamp(84px,15vw,116px);line-height:.83}
+  .kicker{margin-bottom:19px}
+  .location{margin-top:15px;font-size:16px}
+  .actions{margin-top:18px}
+  .actions a,.actions button{height:45px;font-size:15px}
+  .viewer{position:relative;inset:auto;width:107%;max-width:690px;margin:0 auto;left:50%;transform:translateX(-50%)}
+  .number{font-size:54vw;right:0;top:5%;opacity:.095}
+  .asphalt{mask-image:linear-gradient(transparent 40%,black 69%)}
+  .trails{top:66%;height:10%}
+  .controls{position:relative;bottom:auto;justify-content:center;gap:22px}
+  .skills .wrap{grid-template-columns:repeat(3,1fr);padding-block:26px;row-gap:24px}
+  .skills .kicker{grid-column:1/-1;justify-content:center}
+  .skill:nth-child(2):before{display:none}
+  .skill{font-size:21px;gap:9px}
+  .skill:before{height:31px}
+  summary{grid-template-columns:9% 1fr auto 35px}
+}
+@media(max-width:680px){
+  nav{display:none}
+  .links a{font-size:14px;gap:5px}
+  #theme{width:38px;height:38px}
+  .controls{flex-direction:column;gap:10px}
+  .hint{font-size:10px;letter-spacing:.14em}
+  .hint svg{width:21px;height:21px}
+  .views{width:min(100% - 12px,370px)}
+  .views button{min-width:0;flex:1;height:37px;font-size:11px}
+  .viewer:not(.ready)+.controls .tools{display:none}
+  .number{font-size:61vw;right:0;top:9%}
+  .viewer{width:112%;margin-top:10px}
+  h1{font-size:clamp(66px,18.9vw,102px)}
+  .skill{flex-direction:column;gap:5px;font-size:17px}
+  .skill svg{width:31px;height:33px}
+  .skills .kicker{font-size:11px;letter-spacing:.15em}
+  .skills .wrap{row-gap:18px}
+  summary{grid-template-columns:32px 1fr 24px;padding-block:24px;min-height:90px}
+  .index{font-size:23px;padding:0}
+  .type{grid-area:2 / 2;font-size:13px}
+  summary svg{grid-area:1 / 3 / span 2;margin:0;font-size:19px}
+  details p{margin:0 0 0 42px;font-size:16px}
+  .timeline{grid-template-columns:1fr;gap:36px}
+  .skillset dl{grid-template-columns:1fr}
+  .skillset dl>div{padding:16px 0}
+  .skillset dd{margin-top:6px}
+  h2{margin-bottom:28px}
+  .credit{margin-top:60px}
+}
+@media(max-width:360px){.actions a,.actions button{font-size:14px;gap:6px}.actions button{padding:0 6px}.actions a{padding:0 14px}.kicker{font-size:11px}.brand{font-size:29px}.skill{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body id="profile">
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
+</svg>
+<header>
+  <div class="wrap flex">
+    <a href="#profile" class="brand" aria-label="Inna Swagath Reddy home"><span class="stripes"></span>ISR</a>
+    <nav aria-label="Profile sections"><a class="active" href="#profile">Profile</a><a href="#projects">Projects</a><a href="#experience">Experience</a></nav>
+    <div class="links">
+      <button id="theme" aria-label="Switch to light mode">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.25"/><path d="M12 1v2M12 21v2M1 12h2M21 12h2M4 4l1.5 1.5M20 20l-1.5-1.5M4 20l1.5-1.5M20 4l-1.5 1.5"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg>
+      </button>
+      <a href="https://www.linkedin.com/in/basani08" target="_blank" rel="noopener noreferrer">LinkedIn <svg aria-hidden="true"><use href="#out"/></svg></a>
+    </div>
+  </div>
+</header>
+<main>
+<section class="hero" aria-labelledby="name">
+  <div class="asphalt" aria-hidden="true"><div class="trails"><i style="--y:5%"></i><i style="--y:39%"></i><i style="--y:48%"></i><i style="--y:56%"></i><i style="--y:76%"></i><i style="--y:95%"></i></div></div>
+  <div class="wrap">
+    <div class="number" aria-hidden="true">08</div>
+    <div class="intro">
+      <p class="kicker"><span class="stripes"></span>Frontend Developer</p>
+      <h1 id="name"><span>Inna</span> <span>Swagath</span> <span>Reddy</span></h1>
+      <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Hyderabad, India</p>
+      <div class="actions">
+        <a href="mailto:swagathreddy2004@gmail.com">Get in touch <svg aria-hidden="true"><use href="#out"/></svg></a>
+        <button id="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg><span>Copy email</span></button>
+      </div>
+      <div id="notice" role="status"></div>
+    </div>
+    <div class="viewer">
+      <img id="poster" alt="Red ISR number 08 open-wheel race car">
+      <canvas id="car" tabindex="0" aria-label="Interactive 3D race car. Drag or use arrow keys to rotate. Press Home to reset."></canvas>
+    </div>
+    <div class="controls">
+      <div class="tools"><span class="hint"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 10C0 12 0 20 14 21m-4-4 4 4-4 4M21 10c11 2 11 9-1 11M16 4v9"/></svg>Drag to rotate</span>
+      <button class="tour" aria-label="Play 360 degree rotation" aria-pressed="false" title="Play 360 degree rotation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/><path fill="currentColor" stroke="none" d="M10 8v8l6-4Z"/></svg><span>360°</span></button></div>
+      <div class="views" role="group" aria-label="Camera angle">
+        <button data-view="0" aria-pressed="true"><span>Front</span></button>
+        <button data-view="1" aria-pressed="false"><span>Side</span></button>
+        <button data-view="2" aria-pressed="false"><span>Top</span></button>
+        <button data-view="3" aria-pressed="false"><span>Rear</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="skills" aria-label="Technical skills">
+  <div class="wrap">
+    <p class="kicker"><span class="stripes"></span>Technical skills</p>
+    <div class="skill"><svg viewBox="0 0 36 40" aria-hidden="true"><path fill="#e54c21" d="M1 1h34l-3 34-14 4-14-4Z"/><path fill="#fb652a" d="M18 4h14l-3 29-11 3Z"/><path fill="#fff" d="M7 8h22l-.5 4H12l.4 4H28l-1.3 14-8.7 2.5L9.3 30l-.6-7h4.2l.3 4 4.8 1.4 4.8-1.4.6-7H8Z"/></svg><b>HTML</b></div>
+    <div class="skill"><svg viewBox="0 0 36 40" aria-hidden="true"><path fill="#1865b4" d="M1 1h34l-3 34-14 4-14-4Z"/><path fill="#239fe9" d="M18 4h14l-3 29-11 3Z"/><path fill="#fff" d="M7 8h22l-2.3 22-8.7 2.5L9.3 30l-.6-7h4.2l.3 4 4.8 1.4 4.8-1.4.6-7H8.6l-.4-4H24l.4-4H7.5Z"/></svg><b>CSS</b></div>
+    <div class="skill"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="1" fill="#f7df1e"/><text x="36.5" y="34" text-anchor="end" font-family="Arial,sans-serif" font-weight="bold" font-size="22" fill="#111">JS</text></svg><b>JavaScript</b></div>
+  </div>
+</section>
+<section class="wrap section" id="projects">
+  <h2>Selected <em>projects</em></h2>
+  <details open><summary><span class="index">01</span><span class="title">Multi-Branch School Website</span><span class="type">HTML / CSS / JavaScript</span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
+    <p>I built responsive pages that help families find admissions information, academic programs, facilities, and maps for each school branch.</p>
+  </details>
+  <details><summary><span class="index">02</span><span class="title">Stock Prediction Using AI</span><span class="type">Python / scikit-learn</span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
+    <p>I cleaned historical market data, selected features for a prediction model, and plotted the results to study changes in stock prices over time.</p>
+  </details>
+  <details><summary><span class="index">03</span><span class="title">Web Animation &amp; Storytelling</span><span class="type">JavaScript / CSS Animations</span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
+    <p>I used JavaScript and CSS animations to build interactive presentations and small browser games where the viewer controls how the story unfolds.</p>
+  </details>
+</section>
+<section class="wrap section" id="experience">
+  <h2>Experience <em>&amp; education</em></h2>
+  <div class="timeline">
+    <article><div class="label">Dec 2022 – Jan 2023</div><h3>Frontend Developer Intern</h3><strong>3insys Software Solutions</strong><p>I developed and integrated 5+ responsive school webpages, built reusable React components, and checked the layouts across browsers.</p></article>
+    <article><div class="label">2022 – 2026</div><h3>B.Tech in Computer Science</h3><strong>St. Peter’s Engineering College, JNTUH</strong><p>Artificial Intelligence and Machine Learning<br>CGPA 8.92</p></article>
+  </div>
+  <section class="skillset" aria-labelledby="skills-title">
+    <h3 id="skills-title"><span class="stripes" aria-hidden="true"></span>Technical skills</h3>
+    <dl>
+      <div><dt>Programming languages</dt><dd>Python, Java, C++, C</dd></div>
+      <div><dt>Frontend</dt><dd>HTML, CSS, JavaScript (ES6), React.js</dd></div>
+      <div><dt>Backend</dt><dd>Flask, Django</dd></div>
+      <div><dt>Databases</dt><dd>SQL</dd></div>
+      <div><dt>Tools, platforms &amp; libraries</dt><dd>Git, GitHub, VS Code, Jupyter Notebook, scikit-learn</dd></div>
+      <div><dt>Core concepts</dt><dd>Data structures and algorithms, object-oriented programming (OOP), web development</dd></div>
+    </dl>
+  </section>
+</section>
+</main>
+<footer class="wrap credit"><a class="email" href="mailto:swagathreddy2004@gmail.com">swagathreddy2004@gmail.com <svg aria-hidden="true"><use href="#out"/></svg></a><a href="#profile">Back to top <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l8-8 8 8M12 4v16"/></svg></a></footer>
+<script>
+const root=document.documentElement,theme=document.getElementById('theme');
+function syncTheme(){
+  const dark=root.dataset.theme==='dark';
+  theme.title='Switch to '+(dark?'light':'dark')+' mode';
+  theme.setAttribute('aria-label',theme.title);
+  document.querySelector('meta[name="theme-color"]').content=dark?'#090a0d':'#f6f6f7';
+}
+syncTheme();
+theme.onclick=()=>{
+  root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';
+  syncTheme();
+  try{localStorage.setItem('isr-racing',root.dataset.theme)}catch{}
+};
+const copy=document.querySelector('#copy'),notice=document.querySelector('#notice');
+let reset;
+copy.onclick=async()=>{
+  clearTimeout(reset);
+  const email=document.querySelector('a[href^="mailto"]').getAttribute('href').slice(7);
+  notice.replaceChildren();
+  try{
+    await navigator.clipboard.writeText(email);
+    copy.querySelector('span').textContent='Copied!';
+    notice.textContent='Email copied to clipboard';
+    reset=setTimeout(()=>{copy.querySelector('span').textContent='Copy email';notice.textContent=''},2300);
+  }catch{
+    copy.querySelector('span').textContent='Copy email';
+    const input=document.createElement('input');
+    input.readOnly=true;input.value=email;input.setAttribute('aria-label','Email address for manual copy');
+    notice.append(input);input.focus();input.select();
+  }
+};
+const poster=document.querySelector('#poster'),stills=/*stills*/;
+const angles=[...document.querySelectorAll('[data-view]')];
+function still(i){
+  poster.src=stills[i];
+  poster.alt='Red ISR number 08 race car, '+angles[i].textContent.toLowerCase()+' view';
+  angles.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(i===j)));
+}
+still(0);
+angles.forEach((btn,i)=>btn.onclick=()=>still(i));
+document.querySelector('#car').addEventListener('webglcontextlost',()=>{
+  still(Math.max(0,angles.findIndex(btn=>btn.getAttribute('aria-pressed')==='true')));
+  angles.forEach((btn,i)=>btn.onclick=()=>still(i));
+});
+if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  const observer=new IntersectionObserver(items=>items.forEach(({target,isIntersecting})=>{
+    if(!isIntersecting)return;
+    target.animate([{transform:'translateY(24px)',opacity:.35},{transform:'none',opacity:1}],{duration:480,easing:'ease-out'});
+    observer.unobserve(target);
+  }),{threshold:.1});
+  document.querySelectorAll('.section h2,details,article').forEach(el=>observer.observe(el));
+}
+</script>
+<script>
+try{
+/*car*/
+}catch(error){console.warn('3D rendering unavailable. Using four still views.',error.message)}
+</script>
+</body>
+</html>
