@@ -31,6 +31,32 @@ const { chromium } = require("playwright-core"),
     await page.goto(target);
     await page.waitForSelector(".ready", { timeout: 6000 });
     await page.evaluate(() => document.fonts.ready);
+    assert.match(await page.title(), /Full Stack AI Engineer/);
+    assert.deepEqual(await page.locator("#projects .title").allTextContents(), [
+      "Knowly", "AgentOS", "FinSight",
+    ]);
+    for (const [selector, count] of Object.entries({
+      "#projects .source": 3,
+      "#experience article": 2,
+      "#skills dt": 9,
+      "#education .education-row": 3,
+      "#honors article": 3,
+      "#certifications li": 5,
+    })) {
+      assert.equal(await page.locator(selector).count(), count, selector);
+    }
+    assert.equal(
+      await page.locator("a.phone").getAttribute("href"),
+      "tel:+918179524481",
+    );
+    assert.equal(
+      await page.locator(".links a").getAttribute("href"),
+      "https://www.linkedin.com/in/basani-inna-swagath-reddy",
+    );
+    assert.deepEqual(
+      await page.locator('a[href^="mailto:"]').evaluateAll(links => links.map(a => a.href)),
+      Array(2).fill("mailto:swagathreddy2004@gmail.com"),
+    );
     const views = page.locator("[data-view]");
     for (let i of [1, 2, 3, 0]) {
       await views.nth(i).click();

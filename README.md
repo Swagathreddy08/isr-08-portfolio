@@ -1,6 +1,8 @@
 # ISR 08 · Inna Swagath Reddy
 
-A responsive frontend portfolio with an interactive 3D race car. The page includes my projects, technical skills, internship, and education.
+[Open the live portfolio](https://swagathreddy08.github.io/isr-08-portfolio/)
+
+My full-stack AI engineering portfolio features Knowly, AgentOS, and FinSight, along with the technologies behind them, my two internships, education, awards, and certifications. The interactive race car is built with Three.js.
 
 ![Desktop portfolio with the red ISR 08 car and camera controls](Desktop-preview.png)
 
